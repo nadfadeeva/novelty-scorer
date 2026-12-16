@@ -33,20 +33,9 @@ class NoveltyScore:
     total: float
     signals: dict[str, float] = field(default_factory=dict) # У каждого объекта создастся свой пустой словарь
 
-    # Перегрузка оператора < (меньше): возвращает True или False
+    # Перегрузка оператора < (меньше): если первый балл меньше второго, возвращается True
     def __lt__(self, other: "NoveltyScore") -> bool:
         return self.total < other.total
-
-    # Перегрузка оператора '+' (сложение): складывает две оценки в одну общую
-    def __add__(self, other: "NoveltyScore") -> "NoveltyScore":
-        return NoveltyScore(
-            total=round(self.total + other.total, 3),
-            signals={**self.signals, **other.signals}, # ** - распаковка обоих словарей
-        )
-
-    # Перегрузка логической проверки (if score:): вернет True, если оценка >= 0.5
-    def __bool__(self) -> bool:
-        return self.total >= 0.5
 
     # Перегрузка приведения к строке (когда пишем print(score))
     def __str__(self) -> str:
@@ -132,6 +121,7 @@ class CorpusIndex:
         return ngrams
 
     def build_corpus_index(self, raw_dir: str, target_topic: str, min_df: int = 2, max_n: int = 3) -> dict[str, Term]:
+        """Подсчет частот в свежих, старых и сравнительных корпусах."""
         raw_path = Path(raw_dir)
 
         baseline_files = sorted(raw_path.glob("baseline_*.json"))

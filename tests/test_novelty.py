@@ -18,18 +18,12 @@ class TestNoveltyProject(unittest.TestCase):
         self.assertEqual(multi.n_words, 2)
 
     def test_novelty_score_operators(self):
-        """Проверяем перегрузку операторов <, +, bool и str у NoveltyScore."""
+        """Проверяем перегрузку операторов <, bool и str у NoveltyScore."""
         low = NoveltyScore(total=0.35, signals={"wf": 0.35})
         high = NoveltyScore(total=0.85, signals={"dia": 0.85})
 
         self.assertTrue(low < high)
-        self.assertFalse(bool(low))
-        self.assertTrue(bool(high))
         self.assertEqual(str(high), "0.850")
-
-        combined = low + high
-        self.assertEqual(combined.total, 1.2)
-        self.assertEqual(combined.signals, {"wf": 0.35, "dia": 0.85})
 
     def test_corpus_and_specificity_sources(self):
         """Проверяем расчет диахронии и специфичности у наследников NoveltySource."""
