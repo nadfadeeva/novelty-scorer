@@ -3,4 +3,3 @@ nltk>=3.9.1
 beautifulsoup4>=4.15.0
 lxml>=5.3.2
 biopython>=1.88
-tqdm>=4.67.1
