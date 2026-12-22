@@ -3,9 +3,9 @@ email = your_email@example.com
 api_key = YOUR_NCBI_API_KEY
 
 [SCRAPER]
-retmax = 200
-max_articles = 100
-days_back = 30
+retmax = 400
+max_articles = 200
+days_back = 90
 years_back = 2, 4, 6, 8
 
 [QUERIES]

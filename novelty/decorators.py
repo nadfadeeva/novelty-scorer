@@ -10,6 +10,7 @@ def retry(max_attempts: int = 3, delay: float = 0.5):
     def decorator(func):
         @functools.wraps(func)
         def wrapper(*args, **kwargs):
+            # Сюда сохраняем последнюю возникшую ошибку
             last_error = None
             for attempt in range(max_attempts):
                 try:
