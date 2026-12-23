@@ -45,6 +45,7 @@ class TestNoveltyProject(unittest.TestCase):
         self.assertEqual(spec_score, 0.9)
 
     def test_normalized_diachronic_growth(self):
+        """Проверяем, правильно ли учитывается разница в размерах корпусов."""
         term = Term(
             text="test term",
             tf=25,
@@ -61,6 +62,7 @@ class TestNoveltyProject(unittest.TestCase):
         )
 
     def test_normalized_domain_specificity(self):
+        """Проверяем правильность нормализации при расчете предментной специфичности."""
         term = Term(
             text="test term",
             tf=30,
