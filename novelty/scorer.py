@@ -37,11 +37,11 @@ class NoveltyScorer:
 
         # Проходим по всем источникам оценки и вызываем у каждого единый метод .score(term)
         for source in self.sources:
-            # Получаем сырую оценку
+            # Получаем оценку термина
             raw_val = source.score(term)
-            # Сохраняем эту оценку в словарь signals под коротким именем источника
+            # Сохраняем оценку в словарь
             signals[source.name] = raw_val
-            # Берем вес этого источника из словаря weights и умножаем на него чистую оценку
+            # Умножаем оценку на вес
             weighted_parts.append(raw_val * self.weights.get(source.name, 0.0))
 
         total = round(self.aggregation(weighted_parts), 3) # складываем взвешенные части и округляем
