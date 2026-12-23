@@ -109,7 +109,7 @@ def get_windows(days_back: int, years_back: list[int]) -> dict[str, tuple[dateti
         except ValueError:
             date_to = now.replace(year=now.year - shift, day=28)
 
-        # Отступаем от конечной даты назад на 30 дней
+        # Отступаем от конечной даты назад на 90 дней
         date_from = date_to - timedelta(days=days_back)
         label = "recent" if shift == 0 else f"baseline_{date_to.year}"
         windows[label] = (date_from, date_to)

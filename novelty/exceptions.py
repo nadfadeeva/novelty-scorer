@@ -18,4 +18,4 @@ class ResourceMissingError(NoveltyError):
 
 
 class SourceUnavailableError(NoveltyError):
-    """Внешний источник не ответил после повторов (см. @retry)."""
+    """Внешний источник не ответил после повторов (@retry)."""
